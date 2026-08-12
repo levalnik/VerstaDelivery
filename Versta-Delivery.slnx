@@ -1,5 +1,23 @@
 <Solution>
-  <Folder Name="/Application/" />
-  <Folder Name="/Infrastructure/" />
-  <Folder Name="/Presentation/" />
+  <Folder Name="/src/" />
+  <Folder Name="/src/Application/">
+    <Project Path="src/Application/VerstaDeliveryService.Application.Abstractions/VerstaDeliveryService.Application.Abstractions.csproj" />
+    <Project Path="src/Application/VerstaDeliveryService.Application.Contracts/VerstaDeliveryService.Application.Contracts.csproj" />
+    <Project Path="src/Application/VerstaDeliveryService.Application.Models/VerstaDeliveryService.Application.Models.csproj" />
+    <Project Path="src/Application/VerstaDeliveryService.Application/VerstaDeliveryService.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/VerstaDeliveryService.Infrastructure.DataAccess/VerstaDeliveryService.Infrastructure.DataAccess.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="src/Presentation/VerstaDeliveryService.Presentation/VerstaDeliveryService.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/src/Tools/">
+    <Project Path="src/Tools/VerstaOrderConverter/VerstaOrderConverter.csproj" />
+    <Project Path="src\Tools\VerstaResult\VerstaResult.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VerstaDelivery.IntegrationTests/VerstaDelivery.IntegrationTests.csproj" />
+  </Folder>
+  <Project Path="VerstaDeliveryService/VerstaDeliveryService.csproj" />
 </Solution>

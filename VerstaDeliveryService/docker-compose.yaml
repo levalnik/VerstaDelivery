@@ -1,0 +1,24 @@
+version: '3.9'
+
+services:
+  order_postgres:
+    image: postgres:16
+    container_name: versta-delivery-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: orders
+    ports:
+      - "5432:5432"
+    volumes:
+      - order_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - versta-delivery-network
+
+networks:
+  versta-delivery-network:
+    driver: bridge
+
+volumes:
+  order_pgdata: {}

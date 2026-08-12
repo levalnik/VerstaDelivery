@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Tools\VerstaOrderConverter\VerstaOrderConverter.csproj" />
+      <ProjectReference Include="..\..\Tools\VerstaResult\VerstaResult.csproj" />
+      <ProjectReference Include="..\VerstaDeliveryService.Application.Abstractions\VerstaDeliveryService.Application.Abstractions.csproj" />
+      <ProjectReference Include="..\VerstaDeliveryService.Application.Contracts\VerstaDeliveryService.Application.Contracts.csproj" />
+      <ProjectReference Include="..\VerstaDeliveryService.Application.Models\VerstaDeliveryService.Application.Models.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.12" />
+    </ItemGroup>
+
+</Project>
