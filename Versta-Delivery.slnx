@@ -13,7 +13,6 @@
     <Project Path="src/Presentation/VerstaDeliveryService.Presentation/VerstaDeliveryService.Presentation.csproj" />
   </Folder>
   <Folder Name="/src/Tools/">
-    <Project Path="src/Tools/VerstaOrderConverter/VerstaOrderConverter.csproj" />
     <Project Path="src\Tools\VerstaResult\VerstaResult.csproj" />
   </Folder>
   <Folder Name="/tests/">

@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using VerstaDeliveryService.Application.Contracts.Services;
+using VerstaDeliveryService.Application.Converters;
 using VerstaDeliveryService.Application.Services;
-using VerstaOrderConverter.Converters;
 
-namespace VerstaDeliveryService.Application.DependencyInjection;
+namespace VerstaDeliveryService.Application.Extensions;
 
 public static class ServiceCollectionExtensions
 {

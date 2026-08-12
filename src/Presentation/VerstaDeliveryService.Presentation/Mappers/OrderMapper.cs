@@ -9,5 +9,5 @@ namespace VerstaDeliveryService.Presentation.Mappers;
 public sealed partial class OrderMapper
 {
     public partial CreateOrderRequestDto Map(OrderCreateRequest request);
-    public partial OrderResponse Map(DeliveryOrder order);
+    public partial OrderResponse Map(OrderDto order);
 }

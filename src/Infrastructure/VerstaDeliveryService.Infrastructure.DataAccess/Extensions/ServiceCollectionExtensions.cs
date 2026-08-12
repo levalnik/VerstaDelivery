@@ -2,9 +2,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using VerstaDeliveryService.Application.Abstractions.Repositories;
+using VerstaDeliveryService.Infrastructure.DataAccess.Converters;
+using VerstaDeliveryService.Infrastructure.DataAccess.Handlers;
 using VerstaDeliveryService.Infrastructure.DataAccess.Repositories;
 
-namespace VerstaDeliveryService.Infrastructure.DataAccess.DependencyInjection;
+namespace VerstaDeliveryService.Infrastructure.DataAccess.Extensions;
 
 public static class ServiceCollectionExtensions
 {
@@ -12,6 +14,8 @@ public static class ServiceCollectionExtensions
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection") ?? "Host=localhost;Database=orders;Username=postgres;Password=postgres";
         services.AddDbContext<OrderDbContext>(options => options.UseNpgsql(connectionString));
+        services.AddScoped<IOrderConverter, OrderConverter>();
+        services.AddScoped<IOrderHandler, OrderHandler>();
         services.AddScoped<IOrderRepository, OrderRepository>();
         return services;
     }

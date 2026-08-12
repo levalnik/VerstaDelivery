@@ -7,7 +7,7 @@ namespace VerstaDeliveryService.Application.Contracts.Services;
 
 public interface IOrderService
 {
-    Task<Result<DeliveryOrder>> CreateAsync(CreateOrderRequestDto requestDto, CancellationToken cancellationToken);
-    Task<IReadOnlyList<DeliveryOrder>> GetOrdersAsync(CancellationToken cancellationToken);
-    Task<DeliveryOrder?> GetOrderAsync(Guid orderId, CancellationToken cancellationToken);
+    Task<Result<OrderDto>> CreateAsync(CreateOrderRequestDto requestDto, CancellationToken cancellationToken);
+    Task<IReadOnlyList<OrderDto>> GetOrdersAsync(CancellationToken cancellationToken);
+    Task<OrderDto?> GetOrderAsync(Guid orderId, CancellationToken cancellationToken);
 }

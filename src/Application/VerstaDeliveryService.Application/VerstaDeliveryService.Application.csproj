@@ -7,7 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\Tools\VerstaOrderConverter\VerstaOrderConverter.csproj" />
       <ProjectReference Include="..\..\Tools\VerstaResult\VerstaResult.csproj" />
       <ProjectReference Include="..\VerstaDeliveryService.Application.Abstractions\VerstaDeliveryService.Application.Abstractions.csproj" />
       <ProjectReference Include="..\VerstaDeliveryService.Application.Contracts\VerstaDeliveryService.Application.Contracts.csproj" />

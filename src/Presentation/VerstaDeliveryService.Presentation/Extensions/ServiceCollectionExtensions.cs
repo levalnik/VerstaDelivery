@@ -2,7 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using VerstaDeliveryService.Presentation.Handlers;
 using VerstaDeliveryService.Presentation.Mappers;
 
-namespace VerstaDeliveryService.Presentation.DependencyInjection;
+namespace VerstaDeliveryService.Presentation.Extensions;
 
 public static class ServiceCollectionExtensions
 {

@@ -1,8 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using VerstaDeliveryService.Application.Abstractions;
+using VerstaDeliveryService.Application.Models.Dto;
 using VerstaDeliveryService.Application.Models.Models;
 using VerstaDeliveryService.Infrastructure.DataAccess;
+using VerstaDeliveryService.Infrastructure.DataAccess.Converters;
+using VerstaDeliveryService.Infrastructure.DataAccess.Handlers;
 using VerstaDeliveryService.Infrastructure.DataAccess.Repositories;
 using Xunit;
 using Xunit.Sdk;
@@ -47,9 +50,11 @@ public sealed class OrderRepositoryTests
         await using (var context = new OrderDbContext(options))
         {
             await context.Database.EnsureCreatedAsync();
-            var repository = new OrderRepository(context);
+            var converter = new OrderConverter();
+            var orderHandler = new OrderHandler(context);
+            var repository = new OrderRepository(orderHandler,  converter);
 
-            var order = new DeliveryOrder
+            var order = new OrderDto()
             {
                 OrderId = Guid.NewGuid(),
                 SenderCity = "Moscow",
@@ -87,9 +92,11 @@ public sealed class OrderRepositoryTests
         await using (var context = new OrderDbContext(options))
         {
             await context.Database.EnsureCreatedAsync();
-            var repository = new OrderRepository(context);
+            var converter = new OrderConverter();
+            var orderHandler = new OrderHandler(context);
+            var repository = new OrderRepository(orderHandler,  converter);
 
-            var firstOrder = new DeliveryOrder
+            var firstOrder = new OrderDto()
             {
                 OrderId = Guid.NewGuid(),
                 SenderCity = "CityA",
@@ -101,7 +108,7 @@ public sealed class OrderRepositoryTests
                 CreatedAt = DateTime.UtcNow.AddMinutes(-10)
             };
 
-            var secondOrder = new DeliveryOrder
+            var secondOrder = new OrderDto()
             {
                 OrderId = Guid.NewGuid(),
                 SenderCity = "CityC",

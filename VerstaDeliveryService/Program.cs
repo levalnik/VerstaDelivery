@@ -1,7 +1,7 @@
-using VerstaDeliveryService.Application.DependencyInjection;
+using VerstaDeliveryService.Application.Extensions;
 using VerstaDeliveryService.Infrastructure.DataAccess;
-using VerstaDeliveryService.Infrastructure.DataAccess.DependencyInjection;
-using VerstaDeliveryService.Presentation.DependencyInjection;
+using VerstaDeliveryService.Infrastructure.DataAccess.Extensions;
+using VerstaDeliveryService.Presentation.Extensions;
 using VerstaDeliveryService.Presentation.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);

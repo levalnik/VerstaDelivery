@@ -78,7 +78,6 @@ function App() {
     <div className="app-shell">
       <header className="topbar">
         <div>
-          <p className="eyebrow">Logistics</p>
           <h1>Versta Delivery</h1>
         </div>
         <div className="topbar-badge">
