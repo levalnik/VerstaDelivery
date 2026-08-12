@@ -1,8 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using VerstaDeliveryService.Application.Contracts.Services;
 using VerstaDeliveryService.Presentation.Handlers;
 using VerstaDeliveryService.Presentation.Models;
-using OrderMapper = VerstaDeliveryService.Presentation.Mappers.OrderMapper;
 
 namespace VerstaDeliveryService.Presentation.Controllers;
 

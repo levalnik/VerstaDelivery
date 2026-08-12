@@ -1,4 +1,4 @@
-namespace VerstaResult;
+namespace VerstaResult.Results;
 
 public sealed record Result<T>
 {

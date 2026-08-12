@@ -1,4 +1,3 @@
-using VerstaDeliveryService.Application.Models.Dto;
 using VerstaDeliveryService.Infrastructure.DataAccess.Entities;
 
 namespace VerstaDeliveryService.Infrastructure.DataAccess.Handlers;

@@ -1,14 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
-using VerstaDeliveryService.Application.Abstractions;
 using VerstaDeliveryService.Application.Models.Dto;
-using VerstaDeliveryService.Application.Models.Models;
 using VerstaDeliveryService.Infrastructure.DataAccess;
 using VerstaDeliveryService.Infrastructure.DataAccess.Converters;
 using VerstaDeliveryService.Infrastructure.DataAccess.Handlers;
 using VerstaDeliveryService.Infrastructure.DataAccess.Repositories;
-using Xunit;
-using Xunit.Sdk;
 
 namespace VerstaDelivery.IntegrationTests;
 
@@ -16,7 +12,8 @@ public sealed class OrderRepositoryTests
 {
     private static string GetPostgresConnectionString()
     {
-        return Environment.GetEnvironmentVariable("POSTGRES_CONNECTION_STRING") ?? "Host=localhost;Database=orders_test;Username=postgres;Password=postgres";
+        return Environment.GetEnvironmentVariable("POSTGRES_CONNECTION_STRING") ??
+               "Host=localhost;Database=orders_test;Username=postgres;Password=postgres";
     }
 
     private static async Task<NpgsqlConnection?> CreateOpenConnectionAsync()
@@ -52,7 +49,7 @@ public sealed class OrderRepositoryTests
             await context.Database.EnsureCreatedAsync();
             var converter = new OrderConverter();
             var orderHandler = new OrderHandler(context);
-            var repository = new OrderRepository(orderHandler,  converter);
+            var repository = new OrderRepository(orderHandler, converter);
 
             var order = new OrderDto()
             {
@@ -94,7 +91,7 @@ public sealed class OrderRepositoryTests
             await context.Database.EnsureCreatedAsync();
             var converter = new OrderConverter();
             var orderHandler = new OrderHandler(context);
-            var repository = new OrderRepository(orderHandler,  converter);
+            var repository = new OrderRepository(orderHandler, converter);
 
             var firstOrder = new OrderDto()
             {

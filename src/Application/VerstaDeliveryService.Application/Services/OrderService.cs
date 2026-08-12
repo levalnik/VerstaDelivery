@@ -4,6 +4,7 @@ using VerstaDeliveryService.Application.Converters;
 using VerstaDeliveryService.Application.Models.Dto;
 using VerstaDeliveryService.Application.Models.Models;
 using VerstaResult;
+using VerstaResult.Results;
 
 namespace VerstaDeliveryService.Application.Services;
 
@@ -12,7 +13,8 @@ public sealed class OrderService(
     IOrderConverter orderConverter
 ) : IOrderService
 {
-    public async Task<Result<OrderDto>> CreateAsync(CreateOrderRequestDto requestDto, CancellationToken cancellationToken)
+    public async Task<Result<OrderDto>> CreateAsync(CreateOrderRequestDto requestDto,
+        CancellationToken cancellationToken)
     {
         var order = orderConverter.Convert(requestDto);
         var validationResult = ValidateCreateRequest(order);
@@ -20,17 +22,17 @@ public sealed class OrderService(
         {
             return Result<OrderDto>.CreateFailure(validationResult.WithError());
         }
-        
+
         var result = await repository.AddAsync(orderConverter.Convert(order), cancellationToken);
         return Result<OrderDto>.Success(result);
     }
 
-    public Task<IReadOnlyList<OrderDto>> GetOrdersAsync(CancellationToken cancellationToken) 
+    public Task<IReadOnlyList<OrderDto>> GetOrdersAsync(CancellationToken cancellationToken)
         => repository.GetAllAsync(cancellationToken);
 
     public Task<OrderDto?> GetOrderAsync(Guid orderId, CancellationToken cancellationToken)
         => repository.GetByIdAsync(orderId, cancellationToken);
-    
+
     private static Result<bool> ValidateCreateRequest(DeliveryOrder order)
     {
         if (string.IsNullOrWhiteSpace(order.SenderCity))

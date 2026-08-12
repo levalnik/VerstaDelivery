@@ -1,5 +1,4 @@
 using VerstaDeliveryService.Application.Models.Dto;
-using VerstaDeliveryService.Application.Models.Models;
 
 namespace VerstaDeliveryService.Application.Abstractions.Repositories;
 

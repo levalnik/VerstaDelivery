@@ -1,7 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
 using VerstaDeliveryService.Application.Models.Dto;
-using VerstaDeliveryService.Application.Models.Models;
 using VerstaResult;
+using VerstaResult.Results;
 
 namespace VerstaDeliveryService.Application.Contracts.Services;
 
