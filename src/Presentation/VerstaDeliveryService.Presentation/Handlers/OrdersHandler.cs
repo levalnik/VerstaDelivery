@@ -23,7 +23,7 @@ public sealed class OrdersHandler(
     public async Task<IReadOnlyCollection<OrderResponse>> GetOrders(CancellationToken cancellationToken)
     {
         var orders = await orderService.GetOrdersAsync(cancellationToken);
-        return orders.Count == 0 ? throw new OrdersNotFoundException() : orders.Select(mapper.Map).ToArray();
+        return orders.Select(mapper.Map).ToArray();
     }
 
     public async Task<OrderResponse> GetOrder(Guid orderId, CancellationToken cancellationToken)

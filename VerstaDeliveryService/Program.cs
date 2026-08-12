@@ -8,22 +8,21 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.ConfigureKestrel(options =>
 {
-    options.ListenLocalhost(5000, listenOptions =>
-    {
-        listenOptions.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1AndHttp2;
-    });
-    options.ListenLocalhost(5001, listenOptions =>
-    {
-        listenOptions.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1AndHttp2;
-        listenOptions.UseHttps();
-    });
+    options.ListenLocalhost(
+        5000,
+        listenOptions =>
+        {
+            listenOptions.Protocols =
+                Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1;
+        });
 });
 
 builder.Services
     .AddControllers()
     .AddJsonOptions(options =>
     {
-        options.JsonSerializerOptions.Converters.Add(new DateOnlyJsonConverter());
+        options.JsonSerializerOptions.Converters.Add(
+            new DateOnlyJsonConverter());
     });
 
 builder.Services.AddApplicationServices();
@@ -49,7 +48,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
-app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 
