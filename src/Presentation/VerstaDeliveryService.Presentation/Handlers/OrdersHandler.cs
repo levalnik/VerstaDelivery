@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using VerstaDeliveryService.Application.Contracts.Services;
 using VerstaDeliveryService.Application.Models.Exceptions;
 using VerstaDeliveryService.Presentation.Mappers;
@@ -8,19 +9,25 @@ namespace VerstaDeliveryService.Presentation.Handlers;
 public sealed class OrdersHandler(
     IOrderService orderService,
     OrderMapper mapper
-) : IOrdersHandler
+) : ControllerBase, IOrdersHandler
 {
-    public async Task<OrderResponse> CreateOrder(OrderCreateRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> CreateOrder(OrderCreateRequest request, CancellationToken cancellationToken)
     {
         var result = await orderService.CreateAsync(mapper.Map(request), cancellationToken);
+
         if (result.IsFailure)
         {
-            throw new InvalidOrderException(result.WithError());
+            return BadRequest(new
+            {
+                error = result.GetError()
+            });
         }
-        return mapper.Map(result.WithValue());
+
+        return Ok(mapper.Map(result.GetValue()));
     }
 
-    public async Task<IReadOnlyCollection<OrderResponse>> GetOrders(CancellationToken cancellationToken)
+    public async Task<IReadOnlyCollection<OrderResponse>> GetOrders(
+        CancellationToken cancellationToken)
     {
         var orders = await orderService.GetOrdersAsync(cancellationToken);
         return orders.Select(mapper.Map).ToArray();

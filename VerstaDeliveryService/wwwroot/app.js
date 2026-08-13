@@ -47,13 +47,17 @@ function App() {
         try {
             const response = await fetch('/api/orders', {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},
+                headers: {
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify(payload)
             });
 
             if (!response.ok) {
-                const message = await response.text();
-                throw new Error(message || 'Failed to create order');
+                const data = await response.json();
+                throw new Error(
+                    data.error || 'Не удалось создать заказ'
+                );
             }
 
             const created = await response.json();
@@ -67,8 +71,9 @@ function App() {
                 weight: 1,
                 pickupDate: toDateInputValue(new Date())
             });
+
         } catch (err) {
-            setError(err.message || 'Unable to save order');
+            setError(err.message || 'Не удалось сохранить заказ');
         } finally {
             setIsSaving(false);
         }

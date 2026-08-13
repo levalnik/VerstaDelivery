@@ -6,10 +6,12 @@ namespace VerstaDeliveryService.Presentation.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class OrdersController(IOrdersHandler ordersHandler) : ControllerBase
+public sealed class OrdersController(
+    IOrdersHandler ordersHandler
+) : ControllerBase
 {
     [HttpPost]
-    public Task<OrderResponse> CreateOrder([FromBody] OrderCreateRequest request, CancellationToken cancellationToken) 
+    public Task<IActionResult> CreateOrder([FromBody] OrderCreateRequest request, CancellationToken cancellationToken)
         => ordersHandler.CreateOrder(request, cancellationToken);
 
     [HttpGet]

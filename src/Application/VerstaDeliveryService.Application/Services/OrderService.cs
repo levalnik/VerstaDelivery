@@ -1,6 +1,7 @@
 using VerstaDeliveryService.Application.Abstractions.Repositories;
 using VerstaDeliveryService.Application.Contracts.Services;
 using VerstaDeliveryService.Application.Converters;
+using VerstaDeliveryService.Application.Models.Dictionaries;
 using VerstaDeliveryService.Application.Models.Dto;
 using VerstaDeliveryService.Application.Models.Models;
 using VerstaResult;
@@ -17,10 +18,10 @@ public sealed class OrderService(
         CancellationToken cancellationToken)
     {
         var order = orderConverter.Convert(requestDto);
-        var validationResult = ValidateCreateRequest(order);
+        var validationResult = Validate(order);
         if (validationResult.IsFailure)
         {
-            return Result<OrderDto>.CreateFailure(validationResult.WithError());
+            return Result<OrderDto>.CreateFailure(validationResult.GetError());
         }
 
         var result = await repository.AddAsync(orderConverter.Convert(order), cancellationToken);
@@ -33,16 +34,22 @@ public sealed class OrderService(
     public Task<OrderDto?> GetOrderAsync(Guid orderId, CancellationToken cancellationToken)
         => repository.GetByIdAsync(orderId, cancellationToken);
 
-    private static Result<bool> ValidateCreateRequest(DeliveryOrder order)
+    private Result<bool> Validate(DeliveryOrder order)
     {
         if (string.IsNullOrWhiteSpace(order.SenderCity))
             return Result<bool>.CreateFailure("Город отправителя обязателен.");
+
+        if (!CityDictionary.Cities.Contains(order.SenderCity, StringComparer.OrdinalIgnoreCase))
+            return Result<bool>.CreateFailure($"Город отправителя '{order.SenderCity}' не найден.");
 
         if (string.IsNullOrWhiteSpace(order.SenderAddress))
             return Result<bool>.CreateFailure("Адрес отправителя обязателен.");
 
         if (string.IsNullOrWhiteSpace(order.RecipientCity))
             return Result<bool>.CreateFailure("Город получателя обязателен.");
+
+        if (!CityDictionary.Cities.Contains(order.RecipientCity, StringComparer.OrdinalIgnoreCase))
+            return Result<bool>.CreateFailure($"Город получателя '{order.RecipientCity}' не найден.");
 
         if (string.IsNullOrWhiteSpace(order.RecipientAddress))
             return Result<bool>.CreateFailure("Адрес получателя обязателен.");
