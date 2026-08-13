@@ -2,7 +2,7 @@
 
 0. Копируйте репозиторий.
 ```
-git clone
+git clone git@github.com:levalnik/VerstaDelivery.git
 ```
 2. Запустите PostgreSQL через Docker:
 ```
