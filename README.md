@@ -2,34 +2,47 @@
 
 0. Копируйте репозиторий.
 ```
-git clone [git@github.com:levalnik/VerstaDelivery.git](https://github.com/levalnik/VerstaDelivery.git)
+git clone https://github.com/levalnik/VerstaDelivery.git
 ```
 или через кнопку Clone в Rider
-2. Запустите PostgreSQL через Docker:
+2. Перейдите в корень репозитория:
+```
+cd /Ваш/путь/до проекта/VerstaDelivery
+```
+3. Запустите PostgreSQL через Docker:
+```
+cd VerestaDeliveryService
+```
+и
 ```
 docker compose up -d
 ```
-3. Перейдите в корень репозитория:
+(Docker должен быть запущен)
+4. Соберите проект:
 ```
-cd /Ваш/путь/до проекта/Versta-Delivery
+cd ..
 ```
-5. Соберите проект:
+и
 ```
 dotnet build Versta-Delivery.slnx
 ```
-7. Запустите API:
+5. Запустите API:
 ```
-dotnet run --project src/Presentation/OrderApi/OrderApi.csproj
+cd VerstaDeliveryService
 ```
-5. Откройте браузер по адресу:
+и
 ```
-https://localhost:5001
+dotnet run
+```
+6. Откройте браузер по адресу:
+```
+https://localhost:5000
 ```
 
 ## Тесты
 
 Запуск интеграционных тестов:
 ```
-cd /ваш/путь/до проекта/Versta-Delivery
+cd /ваш/путь/до проекта/VerstaDelivery
 dotnet test Versta-Delivery.slnx --no-restore
 ```
