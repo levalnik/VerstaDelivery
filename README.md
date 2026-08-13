@@ -2,8 +2,9 @@
 
 0. Копируйте репозиторий.
 ```
-git clone git@github.com:levalnik/VerstaDelivery.git
+git clone [git@github.com:levalnik/VerstaDelivery.git](https://github.com/levalnik/VerstaDelivery.git)
 ```
+или через кнопку Clone в Rider
 2. Запустите PostgreSQL через Docker:
 ```
 docker compose up -d
